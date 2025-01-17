@@ -99,3 +99,14 @@ class Client:
             str: The email address of the client.
         """
         return self.__email_address
+    
+    def __str__(self) -> str:
+        """
+        Returns a string representation of the class instance.
+
+        Returns:
+            str: A formatted string representation of the class instance.
+        """
+        return (f"{self.__last_name}, 
+                {self.__first_name} [{self.__client_number}] - 
+                {self.__email_address}")

@@ -59,3 +59,43 @@ class Client:
         
         except EmailNotValidError:
             self.__email_address = "email@pixell-river.com"
+
+    @property
+    def client_number(self) -> int:
+        """
+        Accessor for the client_number attribute.
+
+        Returns:
+            int: id number to uniquely identify a client.
+        """
+        return self.__client_number
+    
+    @property
+    def first_name(self) -> str:
+        """
+        Accessor for the first_name attribute.
+
+        Returns:
+            str: the first name of the client.
+        """
+        return self.__first_name
+    
+    @property
+    def last_name(self) -> str:
+        """
+        Accessor for the last_name attribute.
+
+        Returns:
+            str: the last name of the client.
+        """
+        return self.__last_name
+    
+    @property
+    def email_address(self) -> str:
+        """
+        Accessor for the email_address attribute.
+
+        Returns:
+            str: The email address of the client.
+        """
+        return self.__email_address

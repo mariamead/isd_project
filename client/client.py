@@ -53,8 +53,7 @@ class Client:
             raise ValueError("Last name cannot be blank.")
         
         try:
-            email_address = validate_email(email_address, 
-                                           check_deliverability = False)
+            validate_email(email_address, check_deliverability = False)
             self.__email_address = email_address
         
         except EmailNotValidError:
@@ -107,6 +106,6 @@ class Client:
         Returns:
             str: A formatted string representation of the class instance.
         """
-        return (f"{self.__last_name}, 
-                {self.__first_name} [{self.__client_number}] - 
-                {self.__email_address}")
+        return (f"{self.__last_name}," 
+                f"{self.__first_name} [{self.__client_number}] -" 
+                f"{self.__email_address}")

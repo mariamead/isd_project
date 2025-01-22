@@ -70,7 +70,7 @@ class Client:
         Accessor for the client_number attribute.
 
         Returns:
-            int: id number to uniquely identify a client.
+            int: The value to identify an account holder.
         """
         return self.__client_number
     

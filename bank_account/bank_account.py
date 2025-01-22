@@ -48,3 +48,33 @@ class BankAccount:
             self.__balance = float(balance)
         except ValueError:
             self.__balance = 0.0
+
+    @property
+    def account_number(self) -> int:
+        """
+        Accessor for account_number attribute.
+
+        Returns:
+            int: the account number of a bank account.
+        """
+        return self.__account_number
+    
+    @property
+    def client_number(self) -> int:
+        """
+        Accessor for the client_number attribute.
+
+        Returns:
+            int: The client number representing the account holder.
+        """
+        return self.__client_number
+    
+    @property
+    def balance(self) -> float:
+        """
+        Accessor for the balance attribute.
+
+        Returns:
+            float: The value representing the current balance.
+        """
+        return self.__balance

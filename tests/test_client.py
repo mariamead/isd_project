@@ -72,4 +72,4 @@ class TestClient(unittest.TestCase):
         expected = ("Doe, Jane [1001] - janedoe@pixell-river.com")
 
         #Act & Assert
-        self.assertEqual(expected, str(self.course))
+        self.assertEqual(expected, str(self.client))

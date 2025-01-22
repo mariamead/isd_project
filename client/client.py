@@ -22,7 +22,8 @@ class Client:
         Initialize the class attributes with argument values.
 
         Args:
-            client_number (int): The unique number to identify a client.
+            client_number (int): The unique number to identify a
+                client.
             first_name (str): The first name of the client.
             last_name (str): The last name of the client.
             email_address (str): The email address of the client.
@@ -31,9 +32,9 @@ class Client:
             None
 
         Raises:
-            ValueError: When the client_number is not an integer, 
-                        first_name is blank, last_name is blank.
-            EmailNotValidError: When the email_address is not valid.
+            ValueError: If the client_number is not an integer, or if
+                        first_name is blank, or last_name is blank.
+            EmailNotValidError: If the email_address is not valid.
 
 
         """
@@ -53,11 +54,16 @@ class Client:
             raise ValueError("Last name cannot be blank.")
         
         try:
-            validate_email(email_address, check_deliverability = False)
+            validate_email(email_address, check_deliverability=False)
             self.__email_address = email_address
         
         except EmailNotValidError:
             self.__email_address = "email@pixell-river.com"
+            
+            raise EmailNotValidError(
+                "Invalid email address, email set to: email@pixell-river.com"
+                )
+       
 
     @property
     def client_number(self) -> int:
@@ -104,8 +110,9 @@ class Client:
         Returns a string representation of the class instance.
 
         Returns:
-            str: A formatted string representation of the class instance.
+            str: A formatted string representation of the class 
+            instance.
         """
-        return (f"{self.__last_name}," 
-                f"{self.__first_name} [{self.__client_number}] -" 
+        return (f"{self.__last_name}, " 
+                f"{self.__first_name} [{self.__client_number}] - " 
                 f"{self.__email_address}")

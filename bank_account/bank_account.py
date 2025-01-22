@@ -1,0 +1,50 @@
+"""
+Description: A class to manage bank account objects.
+
+"""
+__author__ = "Maria Mead"
+__version__ = "1.0.0"
+
+class BankAccount:
+    """
+    BankAccount class: maintains bank accound data.
+
+    """
+
+    def __init__(self, 
+                 account_number: int, 
+                 client_number: int, 
+                 balance: float):
+        """
+        Initialize the class attributes with argument values.
+
+        Args:
+            account_number (int): A integer value to identify an 
+                account.
+            client_number (int): A integer value to identify a client.
+            balance (float): A float value representing the current 
+                balance of the bank account.
+        
+        Returns:
+            None
+
+        Raises:
+            ValueError: If account number is not an integer, if client
+                number is not an integer and if balance can be 
+                converted into a float.
+        """
+
+        if isinstance(account_number, int):
+            self.__account_number = account_number
+        else:
+            raise ValueError("The account number must be an integer.")
+        
+        if isinstance(client_number, int):
+            self.__client_number = client_number
+        else:
+            raise ValueError("The client number must be an integer.")
+        
+        try:
+            self.__balance = float(balance)
+        except ValueError:
+            self.__balance = 0.0

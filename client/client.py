@@ -22,8 +22,7 @@ class Client:
         Initialize the class attributes with argument values.
 
         Args:
-            client_number (int): The unique number to identify a
-                client.
+            client_number (int): A unique number to identify a client.
             first_name (str): The first name of the client.
             last_name (str): The last name of the client.
             email_address (str): The email address of the client.

@@ -84,7 +84,7 @@ class BankAccount:
         Method to update the balance from amount recieved.
 
         Args:
-            amount (float): The amound recieved to update balance.
+            amount (float): The amount recieved to update balance.
 
         Returns:
             None
@@ -92,6 +92,29 @@ class BankAccount:
         try:
             amount = float(amount)
             self.__balance += amount
-            
+
         except ValueError:
             self.__balance
+
+    def deposit(self, amount: float):
+        """
+        Method for handling deposit amounts.
+
+        Args:
+            amount (float): The amount deposited into an account.
+
+        Retuns:
+            None
+        
+        Raises:
+            ValueError: When amount is not numeric, and the amount is
+            not a postive number.
+        """
+        
+        if not isinstance(amount, float):
+            raise ValueError(f"Deposit amount: {amount} must be numeric.")
+        
+        if amount < 0:
+            raise ValueError(f"Deposit amount: ${amount:,.2f} must be positive.")
+        
+        self.__updated_balance(amount)

@@ -78,3 +78,20 @@ class BankAccount:
             float: The value representing the current balance.
         """
         return self.__balance
+
+    def update_balance(self, amount: float):
+        """
+        Method to update the balance from amount recieved.
+
+        Args:
+            amount (float): The amound recieved to update balance.
+
+        Returns:
+            None
+        """
+        try:
+            amount = float(amount)
+            self.__balance += amount
+            
+        except ValueError:
+            self.__balance

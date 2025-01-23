@@ -45,10 +45,11 @@ class TestClient(unittest.TestCase):
         with self.assertRaises(ValueError):
             Client(1001, "Jane", "", "janedoe@pixell-river.com")
 
-    def test_init_invalid_email_address_raises_emailnotvaliderror(self):
+    def test_init_invalid_email_address_sets_default_email_address(self):
         #Arrange, Act & Assert
-        with self.assertRaises(EmailNotValidError):
-            Client(1001, "Jane", "Doe", "INVALID")
+        client = Client(1001, "Jane", "Doe", "INVALID")
+        self.assertEqual("email@pixell-river.com", client._Client__email_address)
+
 
     def test_client_number_accessor_valid_client_returns_client_number_attribute(self):
         #Arrange done in set up

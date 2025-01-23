@@ -33,7 +33,7 @@ class Client:
         Raises:
             ValueError: If the client_number is not an integer, or if
                         first_name is blank, or last_name is blank.
-            EmailNotValidError: If the email_address is not valid.
+        
 
 
         """
@@ -59,9 +59,7 @@ class Client:
         except EmailNotValidError:
             self.__email_address = "email@pixell-river.com"
             
-            raise EmailNotValidError(
-                "Invalid email address, email set to: email@pixell-river.com"
-                )
+    
        
 
     @property

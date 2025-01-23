@@ -79,7 +79,7 @@ class BankAccount:
         """
         return self.__balance
 
-    def update_balance(self, amount: float):
+    def update_balance(self, amount: float) -> None:
         """
         Method to update the balance from amount recieved.
 
@@ -96,7 +96,7 @@ class BankAccount:
         except ValueError:
             self.__balance
 
-    def deposit(self, amount: float):
+    def deposit(self, amount: float) -> None:
         """
         Method for handling deposit amounts.
 
@@ -115,11 +115,13 @@ class BankAccount:
             raise ValueError(f"Deposit amount: {amount} must be numeric.")
         
         if amount < 0:
-            raise ValueError(f"Deposit amount: ${amount:,.2f} must be positive.")
+            raise ValueError(f"Deposit amount: "
+                + f"${amount:,.2f} must be positive."
+            )
         
         self.update_balance(amount)
 
-    def withdraw(self, amount: float):
+    def withdraw(self, amount: float) -> None:
         """
         Method for handling withdraw amounts.
 
@@ -139,9 +141,30 @@ class BankAccount:
             raise ValueError(f"Withdraw amount: {amount} must be numberic.")
 
         if amount < 0:
-            raise ValueError(f"Withdraw amount: ${amount:,.2f} must be positive.")
+            raise ValueError(
+                f"Withdraw amount: ${amount:,.2f} "
+                f"must be positive."
+                )
         
         if amount > self.__balance:
-            raise ValueError(f"Withdrawal amount: ${amount:,.2f} must not exceed the account balance: ${self.__balance:,.2f}")
+            raise ValueError(
+                f"Withdrawal amount: ${amount:,.2f} "
+                f"must not exceed the account balance: "
+                f"${self.__balance:,.2f}"
+            )
 
         self.update_balance(-amount)
+
+    def __str__(self) -> str:
+        """
+        Returns a string representation of the class instance.
+
+        Returns:
+            str: A formatted string representation of the class 
+            instance.      
+        """
+        return (
+            f"Account number: {self.__account_number} "
+            f"Balance: ${self.__balance:,.2f}"
+            )
+

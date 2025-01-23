@@ -117,4 +117,31 @@ class BankAccount:
         if amount < 0:
             raise ValueError(f"Deposit amount: ${amount:,.2f} must be positive.")
         
-        self.__updated_balance(amount)
+        self.update_balance(amount)
+
+    def withdraw(self, amount: float):
+        """
+        Method for handling withdraw amounts.
+
+        Args:
+            amount (float): The amount withdawn from an account.
+
+        Returns:
+            None
+
+        Raises:
+            ValueError: When the amount is not numeric, 
+            when the amount is a negative and when the amount
+            exceeds the account balance.
+        """
+
+        if not isinstance(amount, float):
+            raise ValueError(f"Withdraw amount: {amount} must be numberic.")
+
+        if amount < 0:
+            raise ValueError(f"Withdraw amount: ${amount:,.2f} must be positive.")
+        
+        if amount > self.__balance:
+            raise ValueError(f"Withdrawal amount: ${amount:,.2f} must not exceed the account balance: ${self.__balance:,.2f}")
+
+        self.update_balance(-amount)

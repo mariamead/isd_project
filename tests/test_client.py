@@ -28,7 +28,8 @@ class TestClient(unittest.TestCase):
         self.assertEqual(1001, client._Client__client_number)
         self.assertEqual("Jane", client._Client__first_name)
         self.assertEqual("Doe", client._Client__last_name)
-        self.assertEqual("janedoe@pixell-river.com", client._Client__email_address)
+        self.assertEqual("janedoe@pixell-river.com", 
+                        client._Client__email_address)
 
     def test_init_non_integer_client_number_raises_valueerror(self):
         #Arrange, Act & Assert
@@ -48,7 +49,8 @@ class TestClient(unittest.TestCase):
     def test_init_invalid_email_address_sets_default_email_address(self):
         #Arrange, Act & Assert
         client = Client(1001, "Jane", "Doe", "INVALID")
-        self.assertEqual("email@pixell-river.com", client._Client__email_address)
+        self.assertEqual("email@pixell-river.com", 
+                        client._Client__email_address)
 
 
     def test_client_number_accessor_valid_client_returns_client_number_attribute(self):
@@ -66,7 +68,8 @@ class TestClient(unittest.TestCase):
     
     def test_email_address_accessor_valid_client_returns_email_address_attribute(self):
         #Act & Assert
-        self.assertEqual("janedoe@pixell-river.com", self.client.email_address)
+        self.assertEqual("janedoe@pixell-river.com", 
+                        self.client.email_address)
 
     def test_str_valid_client_formatted_string(self):
         #Arrange

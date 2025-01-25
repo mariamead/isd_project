@@ -30,8 +30,7 @@ class BankAccount:
 
         Raises:
             ValueError: If account number is not an integer, if client
-                number is not an integer and if balance can be 
-                converted into a float.
+                number is not an integer.
         """
 
         if isinstance(account_number, int):
@@ -138,7 +137,7 @@ class BankAccount:
         """
 
         if not isinstance(amount, float):
-            raise ValueError(f"Withdraw amount: {amount} must be numberic.")
+            raise ValueError(f"Withdraw amount: {amount} must be numeric.")
 
         if amount < 0:
             raise ValueError(

@@ -14,7 +14,7 @@ from bank_account.bank_account import BankAccount
 class TestClient(unittest.TestCase):
 
     def setUp(self):
-        self.bank_account = BankAccount(1001, 123456, 200.50)
+        self.bank_account = BankAccount()
 
     def test_init_valid_inputs_attributes_set(self):
         #Arrange & Act

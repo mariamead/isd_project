@@ -46,12 +46,9 @@ def main():
     # Use the client_number used to create the Client object in step 1 for the 
     # BankAccount's client_number. 
     # Use an INVALID value (non-float) for the balance.
-        try:
-
-            chequing_account = BankAccount(1005, client._Client__client_number, "Five Hundred")
-            print(chequing_account)
-        except ValueError as e:
-            print(e)
+        
+        chequing_account = BankAccount(1005, client._Client__client_number, "Five Hundred")
+        print(chequing_account)
 
 
     # 5. Code a statement which prints the Client instance created in step 1. 

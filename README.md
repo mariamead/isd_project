@@ -9,4 +9,12 @@ Assignment # 1: Classes, Encapsulation and Unit Test Planning. This assignment w
                 The classes in this assignment will contribute to the next assigments. This will cover everything we have gone over in module 01.
 
 ## Encapsulation
-[use this section to explain how Encapsulation was achieved in the BankAccount class.]
+
+For the class BankAccount encapsulation is done through having private attributes within the class. These attributes are initialized using self.__attribute making them inaccessible outside the class. This is done through name mangling, with the double underscore sets the attributes to private. Eaxample _BankAccount__account_number. 
+
+In doing this you will not be able to modify or access these attributes outside the class. This is done through the __init__() method that initializes the class attributes. They can only be accessed or modified through methods within the class which will have conditional logic to validate data and ensure it is not modified in undesired ways. The methods within the class were deposit(), withdraw(), update_balance(). These modifed the data within the class as long as their conditions were met.
+
+The class also used the @property decorator as this acts like accessors that provide controlled access to the private attributes. This happens by having these attributes accessed like they are public while they remain private.
+
+In the end encapslulation of the BankAccount class bundles the data within the class as private, controlling access with the property decorator and class methods to make sure that the data has validation, logic and integrity.
+

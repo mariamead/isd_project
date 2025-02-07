@@ -164,6 +164,6 @@ class BankAccount:
         """
         return (
             f"Account number: {self.__account_number} "
-            f"Balance: ${self.__balance:,.2f}"
+            f"Balance: ${self.__balance:,.2f}\n"
             )
 

@@ -8,6 +8,9 @@ Maria Mead
 Assignment # 1: Classes, Encapsulation and Unit Test Planning. This assignment will have foundational classes to be used in an overall system.
                 The classes in this assignment will contribute to the next assigments. This will cover everything we have gone over in module 01.
 
+Assignment # 2: Abstraction, Inheritance and Polymorphism. This assignment will build upon the classes created in the last assignment but 
+                making BankAccount into a super class and create 3 new subclasses while incorperating abstration and polymorphism.
+
 ## Encapsulation
 
 For the class BankAccount encapsulation is done through having private attributes within the class. These attributes are initialized using self.__attribute making them inaccessible outside the class. This is done through name mangling, with the double underscore sets the attributes to private. Eaxample _BankAccount__account_number. 

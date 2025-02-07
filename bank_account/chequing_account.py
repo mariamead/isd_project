@@ -52,3 +52,17 @@ class ChequingAccount(BankAccount):
             self.__overdraft_rate = float(overdraft_rate)
         except ValueError:
             self.__overdraft_rate = 0.05
+
+    def __str__(self) -> str:
+        """
+        Returns a string representation of a ChequingAccount object.
+
+        Returns:
+            str: ChequingAccount formatted string.
+        """
+        return_value = super().__str__()
+        return_value += (f"Overdraft Limit: ${self.__overdraft_limit} 
+                         Overdraft Rate: {self.__overdraft_rate}% 
+                         Account Type: Chequing.")
+        
+        return return_value

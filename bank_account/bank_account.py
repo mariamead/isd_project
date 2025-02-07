@@ -3,9 +3,12 @@ Description: A class to manage bank account objects.
 
 """
 __author__ = "Maria Mead"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
-class BankAccount:
+from datetime import date
+from abc import ABC, abstractmethod
+
+class BankAccount(ABC):
     """
     BankAccount class: maintains bank accound data.
 
@@ -14,7 +17,8 @@ class BankAccount:
     def __init__(self, 
                  account_number: int, 
                  client_number: int, 
-                 balance: float):
+                 balance: float,
+                 date_created: date):
         """
         Initialize the class attributes with argument values.
 
@@ -24,6 +28,8 @@ class BankAccount:
             client_number (int): A integer value to identify a client.
             balance (float): A float value representing the current 
                 balance of the bank account.
+            date_created (date): date value to represent date account
+                was created.
         
         Returns:
             None
@@ -32,6 +38,8 @@ class BankAccount:
             ValueError: If account number is not an integer, if client
                 number is not an integer.
         """
+        #Constant
+        self.BASE_SERVICE_CHARGE = 0.50
 
         if isinstance(account_number, int):
             self.__account_number = account_number
@@ -47,6 +55,11 @@ class BankAccount:
             self.__balance = float(balance)
         except ValueError:
             self.__balance = 0.0
+        
+        if isinstance(date_created, date):
+            self._date_created = date_created
+        else:
+            self._date_created = date.today()
 
     @property
     def account_number(self) -> int:
@@ -167,3 +180,9 @@ class BankAccount:
             f"Balance: ${self.__balance:,.2f}\n"
             )
 
+    @abstractmethod
+    def get_service_charges(self) -> float:
+        """
+        Get service charges method. Implemented in the subclass(es).
+        """
+        pass

@@ -13,6 +13,8 @@ class BankAccount(ABC):
     BankAccount class: maintains bank accound data.
 
     """
+    #constant
+    BASE_SERVICE_CHARGE = 0.50
 
     def __init__(self, 
                  account_number: int, 
@@ -39,7 +41,7 @@ class BankAccount(ABC):
                 number is not an integer.
         """
         #Constant
-        self.BASE_SERVICE_CHARGE = 0.50
+        #self.BASE_SERVICE_CHARGE = 0.50
 
         if isinstance(account_number, int):
             self.__account_number = account_number

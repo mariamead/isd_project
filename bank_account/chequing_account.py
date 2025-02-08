@@ -45,12 +45,12 @@ class ChequingAccount(BankAccount):
         
         try:
             self.__overdraft_limit = float(overdraft_limit)
-        except ValueError:
+        except:
             self.__overdraft_limit = -100.0
         
         try:
             self.__overdraft_rate = float(overdraft_rate)
-        except ValueError:
+        except:
             self.__overdraft_rate = 0.05
 
     def __str__(self) -> str:
@@ -61,9 +61,9 @@ class ChequingAccount(BankAccount):
             str: ChequingAccount formatted string.
         """
         return_value = super().__str__()
-        return_value += (f"Overdraft Limit: ${self.__overdraft_limit} 
-                         Overdraft Rate: {self.__overdraft_rate}% 
-                         Account Type: Chequing.")
+        return_value += (f"Overdraft Limit: ${self.__overdraft_limit:,.2f} "
+                      + f"Overdraft Rate: {self.__overdraft_rate * 100:.2f}% " 
+                      + f"Account Type: Chequing.")
         
         return return_value
     
@@ -74,11 +74,12 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        if self.__balance >= self.__overdraft_limit:
-            service_charge = self.BASE_SERVICE_CHARGE
+        if self._BankAccount__balance >= self.__overdraft_limit:
+            service_charge = BankAccount.BASE_SERVICE_CHARGE
         else:
-            service_charge = (self.BASE_SERVICE_CHARGE + 
-                              (self.__overdraft_limit - self.__balance) * 
-                              self.__overdraft_rate)   
+            service_charge = (BankAccount.BASE_SERVICE_CHARGE + 
+                              (self.__overdraft_limit - 
+                               self._BankAccount__balance) * 
+                               self.__overdraft_rate)
             
             return service_charge

@@ -13,8 +13,8 @@ class BankAccount(ABC):
     BankAccount class: maintains bank accound data.
 
     """
-    #constant
-    BASE_SERVICE_CHARGE = 0.50
+    # public constant
+    BASE_SERVICE_CHARGE: float = 0.50
 
     def __init__(self, 
                  account_number: int, 

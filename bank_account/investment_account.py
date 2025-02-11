@@ -73,3 +73,17 @@ class InvestmentAccount(BankAccount):
                     + f" Management Fee: ${fee} Account Type: Investment")
         
         return return_value
+    
+    def get_service_charges(self) -> float:
+        """
+        Gets service charges for Investment Account.
+
+        Returns:
+            float: The calculated service charge
+        """
+        if self._date_created > self.TEN_YEARS_AGO:
+            service_charge = self.BASE_SERVICE_CHARGE
+        else:
+            service_charge = self.BASE_SERVICE_CHARGE + self.__management_fee
+        
+        return service_charge

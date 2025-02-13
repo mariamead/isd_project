@@ -70,7 +70,7 @@ class InvestmentAccount(BankAccount):
 
         return_value = super().__str__()
         return_value += (f"Date Created: {self._date_created}"
-                    + f" Management Fee: ${fee} Account Type: Investment")
+                    + f" Management Fee: {fee} Account Type: Investment")
         
         return return_value
     
@@ -81,7 +81,7 @@ class InvestmentAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        if self._date_created > self.TEN_YEARS_AGO:
+        if self._date_created <= self.TEN_YEARS_AGO:
             service_charge = self.BASE_SERVICE_CHARGE
         else:
             service_charge = self.BASE_SERVICE_CHARGE + self.__management_fee

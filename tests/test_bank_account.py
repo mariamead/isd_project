@@ -128,7 +128,7 @@ class TestClient(unittest.TestCase):
     def test_str_valid_bank_account_formatted_string(self):
         #Arrange
         excpected = (
-            f"Account number: 1001 "
+            f"Account Number: 1001 "
             f"Balance: $200.50"
             )
 

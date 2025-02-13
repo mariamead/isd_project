@@ -80,9 +80,9 @@ class TestChequingAccount(unittest.TestCase):
         self.assertEqual(expected, chequing_account.get_service_charges())
 
     def test_str_valid_chequing_account_returns_formatted_string(self):
-        expected = (f"Account number: 1001 Balance: $-100.00\n"
-                + f"Overdraft Limit: $-100.00 "
-                + f"Overdraft Rate: 5.00% " 
-                + f"Account Type: Chequing.")
+        expected = ("Account Number: 1001 Balance: $-100.00\n"
+                + "Overdraft Limit: $-100.00 "
+                + "Overdraft Rate: 5.00% " 
+                + "Account Type: Chequing.")
         
         self.assertEqual(expected, str(self.chequing_account))

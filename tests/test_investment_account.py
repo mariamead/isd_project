@@ -62,7 +62,7 @@ class TestInvestmentAccount(unittest.TestCase):
         self.assertEqual(2.49, investment_account.get_service_charges())
     
     def test_str_method_investment_account_displays_formatted_waived_fee_account_greater_than_ten_years(self):
-        expected_string = ("Account number: 1001 Balance: $100.00\n"
+        expected_string = ("Account Number: 1001 Balance: $100.00\n"
                         + "Date Created: 2010-05-01"
                         + " Management Fee: Waived Account Type: Investment")
         self.assertEqual(expected_string, str(self.investment_account))
@@ -70,7 +70,7 @@ class TestInvestmentAccount(unittest.TestCase):
     def test_str_method_investment_account_displays_management_fee_account_less_than_ten_years(self):
         investment_account = InvestmentAccount(1001, 123456, 100.00, 
                                                date(2024, 5, 1), 1.99)
-        expected_string = ("Account number: 1001 Balance: $100.00\n"
+        expected_string = ("Account Number: 1001 Balance: $100.00\n"
                         + "Date Created: 2024-05-01"
                         + " Management Fee: $1.99 Account Type: Investment")
         

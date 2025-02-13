@@ -31,8 +31,6 @@ class InvestmentAccount(BankAccount):
                 balance of the bank account.
             date_created (date): date value to represent date account
                 was created.
-            TEN_YEARS_AGO (date): constant of date type will be 
-                clculated to the current date minus ten years.
             management_fee (float): flat-rate fee the bank charges for
                 managing an investment account.
         

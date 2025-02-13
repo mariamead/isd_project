@@ -13,9 +13,6 @@ class BankAccount(ABC):
     BankAccount class: maintains bank accound data.
 
     """
-    # public constant
-    BASE_SERVICE_CHARGE: float = 0.50
-
     def __init__(self, 
                  account_number: int, 
                  client_number: int, 
@@ -24,7 +21,7 @@ class BankAccount(ABC):
         """
         Initialize the class attributes with argument values.
 
-        Args:
+        Args: 
             account_number (int): A integer value to identify an 
                 account.
             client_number (int): A integer value to identify a client.
@@ -41,7 +38,7 @@ class BankAccount(ABC):
                 number is not an integer.
         """
         #Constant
-        #self.BASE_SERVICE_CHARGE = 0.50
+        self.BASE_SERVICE_CHARGE = 0.50
 
         if isinstance(account_number, int):
             self.__account_number = account_number
@@ -178,7 +175,7 @@ class BankAccount(ABC):
             instance.      
         """
         return (
-            f"Account number: {self.__account_number} "
+            f"Account Number: {self.__account_number} "
             f"Balance: ${self.__balance:,.2f}\n"
             )
 

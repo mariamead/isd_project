@@ -3,7 +3,7 @@ Description: Unit tests for the SavingsAccount class.
 Author: ACE
 Usage: To execute all tests in the terminal execute 
 the following command:
-    python -m unittest tests/test_savings_account.py
+    python -m unittest tests/test_savings_account.py 
 """
 __author__ = "Maria Mead"
 __version__ = "1.0.0"

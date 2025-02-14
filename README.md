@@ -21,3 +21,12 @@ The class also used the @property decorator as this acts like accessors that pro
 
 In the end encapslulation of the BankAccount class bundles the data within the class as private, controlling access with the property decorator and class methods to make sure that the data has validation, logic and integrity.
 
+## Polymorphism
+
+For the BankAccount classes polymorphism was achieved by making the super class abstract and creating an abstract method that carries 
+through the other three subclasses ChequingAccount, InvestmentAccount and SavingsAccount. This way the abstract method that would be created 
+called get_service_charges() can be called the same in the client program but act differently depending on the object being created. 
+
+The method will have very specific code within the class it was created in that will be different across all subclasses. But when you are calling the method within the client program it doesn't matter if your attaching it to an object from SavingsAccount or InvestmentAccount it will still be called get_service_charges(). When we are using it in the client program we do not care how it works just that it is used to get a service charge for different types of accounts. 
+
+This helps with having minimal methods that would be doing the same thing which helps with code reusability. This way we can reduce the amount of methods we need to create to be doing the samething even if the requirements are different. This way in the end if you decide to create more types of account or subclasses you do not need new methods just use the abstract methods already in use.

@@ -11,6 +11,9 @@ Assignment # 1: Classes, Encapsulation and Unit Test Planning. This assignment w
 Assignment # 2: Abstraction, Inheritance and Polymorphism. This assignment will build upon the classes created in the last assignment but 
                 making BankAccount into a super class and create 3 new subclasses while incorperating abstration and polymorphism.
 
+Assignment # 3: Design Patterns. This assignment will build upon classes and focus on design patterns that help with scalability and maintainability of the 
+                current service charge calculation functionality. The observer pattern will notify a client whenever a large transaction takes place or when a balance drops below a minimum value. The strategy pattern will add functionality and scalability to the service charge function.
+
 ## Encapsulation
 
 For the class BankAccount encapsulation is done through having private attributes within the class. These attributes are initialized using self.__attribute making them inaccessible outside the class. This is done through name mangling, with the double underscore sets the attributes to private. Eaxample _BankAccount__account_number. 

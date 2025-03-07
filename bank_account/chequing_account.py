@@ -4,7 +4,7 @@ Description: A class to manage chequing account objects.
 """
 
 __author__ = "Maria Mead"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 from datetime import date
 from bank_account.bank_account import BankAccount

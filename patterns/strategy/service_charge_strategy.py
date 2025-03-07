@@ -15,7 +15,7 @@ class ServiceChargeStrategy(ABC):
     BASE_SERVICE_CHARGE = 0.50
 
     @abstractmethod
-    def calculate_service_charge(self, account: BankAccount) -> float:
+    def calculate_service_charges(self, account: BankAccount) -> float:
         """
         Abstract calculate_service_charge method to be implemented in 
         subclesses.

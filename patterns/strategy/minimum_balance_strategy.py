@@ -8,7 +8,7 @@ from strategy.service_charge_strategy import ServiceChargeStrategy
 
 class MinimumBalanceStrategy(ServiceChargeStrategy):
     """
-    Minimum Balance Strategy to implement a service charge below a 
+    Minimum Balance Strategy to implement a service charge to an account below a 
     minimum balance. 
     """
     SERVICE_CHARGE_PREMIUM = 2.0

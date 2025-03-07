@@ -7,6 +7,7 @@ __version__ = "2.0.0"
 
 from bank_account.bank_account import BankAccount
 from datetime import date
+from patterns.strategy import *
 
 class SavingsAccount(BankAccount):
     """
@@ -18,7 +19,8 @@ class SavingsAccount(BankAccount):
                  client_number: int, 
                  balance: float,
                  date_created: date,
-                 minimum_balance: float):
+                 minimum_balance: float,
+                 strategy: MinimumBalanceStrategy):
         """
         Initialize the class attributes with argument values.
 
@@ -32,6 +34,9 @@ class SavingsAccount(BankAccount):
                 was created.
             minimum_balance (float): The minimum value a balance can 
                 be before further service charges are applied.
+            strategy (MinimumBalanceStrategy): Minimum Balance Strategy
+                to implement a service charge to an account below a 
+                minimum balance.
                 
         Returns:
             None
@@ -44,13 +49,13 @@ class SavingsAccount(BankAccount):
         super().__init__(account_number, client_number,
                          balance, date_created)
         
-        # Constant for when the balance drops below the minimum_balance.
-        self.SERVICE_CHARGE_PREMIUM = 2.0
-
+    
         try:
             self.__minimum_balance = float(minimum_balance)
         except:
             self.__minimum_balance = 50
+
+        self.__strategy = strategy
 
     def __str__(self) -> str:
         """
@@ -73,12 +78,6 @@ class SavingsAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        if self.balance >= self.__minimum_balance:
-            service_charge = self.BASE_SERVICE_CHARGE
-        else:
-            service_charge = (self.BASE_SERVICE_CHARGE * 
-                              self.SERVICE_CHARGE_PREMIUM)
-        
-        return service_charge
+        self.__strategy.calculate_service_charges(self)
         
         

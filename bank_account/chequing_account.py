@@ -8,8 +8,8 @@ __version__ = "2.0.0"
 
 from datetime import date
 from bank_account.bank_account import BankAccount
-from patterns.strategy.service_charge_strategy import ServiceChargeStrategy
-from patterns.strategy.overdraft_strategy import OverdraftStrategy
+from patterns.strategy import *
+
 
 class ChequingAccount(BankAccount):
     """

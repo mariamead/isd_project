@@ -8,7 +8,7 @@ __version__ = "2.0.0"
 
 from datetime import date, timedelta
 from bank_account.bank_account import BankAccount
-from patterns.strategy import *
+from patterns.strategy.management_fee_strategy import ManagementFeeStrategy
 
 class InvestmentAccount(BankAccount):
     """

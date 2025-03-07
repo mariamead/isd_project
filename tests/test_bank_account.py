@@ -11,6 +11,7 @@ __version__ = "1.0.0"
 import unittest
 from bank_account.bank_account import BankAccount
 
+
 class TestClient(unittest.TestCase):
 
     def setUp(self):

@@ -7,7 +7,7 @@ __version__ = "2.0.0"
 
 from bank_account.bank_account import BankAccount
 from datetime import date
-from patterns.strategy import *
+from patterns.strategy.minimum_balance_strategy import MinimumBalanceStrategy
 
 class SavingsAccount(BankAccount):
     """

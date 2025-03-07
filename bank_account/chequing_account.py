@@ -8,6 +8,8 @@ __version__ = "1.0.0"
 
 from datetime import date
 from bank_account.bank_account import BankAccount
+from patterns.strategy.service_charge_strategy import ServiceChargeStrategy
+from patterns.strategy.overdraft_strategy import OverdraftStrategy
 
 class ChequingAccount(BankAccount):
     """
@@ -18,7 +20,8 @@ class ChequingAccount(BankAccount):
                  balance: float,
                  date_created: date,
                  overdraft_limit: float,
-                 overdraft_rate: float):
+                 overdraft_rate: float,
+                 strategy: OverdraftStrategy):
         """
         Initializes the class attributes with the argument values.
 
@@ -34,6 +37,9 @@ class ChequingAccount(BankAccount):
                 be overdrawn before overdraft fees are applied.
             overdraft_rate (float): The rate to which overdraft fees
                 will be applied.
+            strategy (OverdraftStrategy): OverdraftStrategy for 
+                applying a penalty to an account if exceeds overdraft 
+                limit.
 
         Raises:
             ValueError: If account number is not an integer, if client
@@ -52,6 +58,8 @@ class ChequingAccount(BankAccount):
             self.__overdraft_rate = float(overdraft_rate)
         except:
             self.__overdraft_rate = 0.05
+            
+        self.__strategy = strategy
 
     def __str__(self) -> str:
         """
@@ -74,12 +82,4 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        if self.balance >= self.__overdraft_limit:
-            service_charge = self.BASE_SERVICE_CHARGE
-        else:
-            service_charge = (self.BASE_SERVICE_CHARGE + 
-                              (self.__overdraft_limit - 
-                               self.balance) * 
-                               self.__overdraft_rate)
-            
-        return service_charge
+        self.__strategy.calculate_service_charges(self)

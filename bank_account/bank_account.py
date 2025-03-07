@@ -37,8 +37,6 @@ class BankAccount(ABC):
             ValueError: If account number is not an integer, if client
                 number is not an integer.
         """
-        #Constant
-        self.BASE_SERVICE_CHARGE = 0.50
 
         if isinstance(account_number, int):
             self.__account_number = account_number

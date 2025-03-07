@@ -74,12 +74,12 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        if self._BankAccount__balance >= self.__overdraft_limit:
+        if self.balance >= self.__overdraft_limit:
             service_charge = self.BASE_SERVICE_CHARGE
         else:
             service_charge = (self.BASE_SERVICE_CHARGE + 
                               (self.__overdraft_limit - 
-                               self._BankAccount__balance) * 
+                               self.balance) * 
                                self.__overdraft_rate)
             
         return service_charge

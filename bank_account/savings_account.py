@@ -73,7 +73,7 @@ class SavingsAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        if self._BankAccount__balance >= self.__minimum_balance:
+        if self.balance >= self.__minimum_balance:
             service_charge = self.BASE_SERVICE_CHARGE
         else:
             service_charge = (self.BASE_SERVICE_CHARGE * 

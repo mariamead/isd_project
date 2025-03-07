@@ -24,3 +24,29 @@ class OverdraftStrategy(ServiceChargeStrategy):
                 will be applied.
         """
         
+        self.__overdraft_limit = overdraft_limit
+        
+        self.__overdraft_rate = overdraft_rate
+
+    def calculate_service_charges(self, account: BankAccount) -> float:
+        """
+        calculate_service_charge method to calculate service charges.
+        
+        Args:
+            account (BankAccount): The an account from BankAccount 
+            class.
+
+        Returns:
+            float: the calculated service charges
+        """
+        if account.balance >= self.__overdraft_limit:
+            service_charge = self.BASE_SERVICE_CHARGE
+        else:
+            service_charge = (self.BASE_SERVICE_CHARGE + 
+                              (self.__overdraft_limit - 
+                               account.balance) * 
+                               self.__overdraft_rate)
+            
+        return service_charge
+        
+        

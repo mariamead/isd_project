@@ -3,8 +3,9 @@
 __author__ = "Maria Mead"
 __version__ = "1.0.0"
 
-from abc import ABC, abstractmethod
 from bank_account.bank_account import BankAccount
+from abc import ABC, abstractmethod
+
 
 class ServiceChargeStrategy(ABC):
     """

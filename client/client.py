@@ -5,10 +5,12 @@ __author__ = "Maria Mead"
 __version__ = "1.0.0"
 
 from email_validator import validate_email, EmailNotValidError
+from patterns.observer.observer import Observer
 
-class Client:
+class Client(Observer):
     """
-    Client class: maintains client data.
+    Client class: maintains client data and to manage observers and 
+    messages.
 
     """
 
@@ -113,3 +115,15 @@ class Client:
         return (f"{self.__last_name}, " 
                 f"{self.__first_name} [{self.__client_number}] - " 
                 f"{self.__email_address}")
+    
+    def update(self, message: str) -> None:
+        """
+        Update method to update a message from observer.
+
+        Args:
+            messgae (str): Updated string message from observer.
+        """
+        message = (f"Notification for {self.__client_number}: "
+                +f"{self.__first_name} {self.__last_name}: {message}")
+        
+        print(message)

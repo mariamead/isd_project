@@ -3,8 +3,8 @@
 __author__ = "Maria Mead"
 __version__ = "1.0.0"
 
+from patterns.strategy.service_charge_strategy import ServiceChargeStrategy
 from bank_account.bank_account import BankAccount
-from strategy.service_charge_strategy import ServiceChargeStrategy
 from datetime import date, timedelta
 
 class ManagementFeeStrategy(ServiceChargeStrategy):

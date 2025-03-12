@@ -7,13 +7,15 @@ __version__ = "2.0.0"
 
 from datetime import date
 from abc import ABC, abstractmethod
+from patterns.observer.subject import *
 
 
-class BankAccount(ABC):
+class BankAccount(Subject, ABC):
     """
     BankAccount class: maintains bank accound data.
 
     """
+
     def __init__(self, 
                  account_number: int, 
                  client_number: int, 
@@ -38,6 +40,10 @@ class BankAccount(ABC):
             ValueError: If account number is not an integer, if client
                 number is not an integer.
         """
+        super().__init__()
+
+        self.LARGE_TRANSACTION_THRESHOLD = 9999.99
+        self.LOW_BALANCE_LEVEL = 50.00
 
         if isinstance(account_number, int):
             self.__account_number = account_number
@@ -99,6 +105,16 @@ class BankAccount(ABC):
         Returns:
             None
         """
+    
+        if self.__balance < self.LOW_BALANCE_LEVEL:
+            message = (f"Low balance warning ${self.__balance:.2f}: on account "
+                    +f"{self.account_number}.")
+            self.notify(message)
+        
+        if self.__balance > self.LARGE_TRANSACTION_THRESHOLD:
+            message = (f"Large transaction ${amount:.2f}: on account "
+                    +f"{self.__account_number}.")
+            self.notify(message)
         try:
             amount = float(amount)
             self.__balance += amount
@@ -184,3 +200,36 @@ class BankAccount(ABC):
         Get service charges method. Implemented in the subclass(es).
         """
         pass
+
+     
+    def attach(self, observer: Observer) -> None:
+        """
+        Abstract attach method to be implemented in subclass.
+
+        Args:
+            observers (Observer): The observer to attach
+        """
+        self._observers.append(observer)
+
+    
+    def detach(self, observer: Observer) -> None:
+        """
+        Abstract detach method to be implemented in subclass.
+
+        Args:
+            observers (Observer): The observer to detach
+        """
+        if observer in self._observers:
+            self._observers.remove(Observer)
+
+    
+    def notify(self, message: str) -> None:
+        """
+        Abstract notify method to be implemented in subclass.
+
+        Args:
+            message (str): The message to be sent.
+        """
+        for observer in self._observers:
+            observer.update(message)
+        

@@ -6,6 +6,8 @@ __version__ = "1.0.0"
 
 from email_validator import validate_email, EmailNotValidError
 from patterns.observer.observer import Observer
+from datetime import datetime
+from utility.file_utils import simulate_send_email
 
 class Client(Observer):
     """
@@ -123,7 +125,11 @@ class Client(Observer):
         Args:
             messgae (str): Updated string message from observer.
         """
+
+        current_datetime = datetime.now()
+        subject = f"ALERT: Unusual Activity: {current_datetime}"
+
         message = (f"Notification for {self.__client_number}: "
                 +f"{self.__first_name} {self.__last_name}: {message}")
         
-        print(message)
+        simulate_send_email(self.__email_address, subject, message)

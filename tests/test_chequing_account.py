@@ -11,7 +11,7 @@ __version__ = "1.0.0"
 import unittest
 from bank_account.chequing_account import ChequingAccount
 from datetime import date
-from patterns.strategy import *
+
 
 class TestChequingAccount(unittest.TestCase):
 

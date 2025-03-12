@@ -7,7 +7,7 @@ __version__ = "2.0.0"
 
 from datetime import date
 from abc import ABC, abstractmethod
-from patterns.strategy import *
+
 
 class BankAccount(ABC):
     """

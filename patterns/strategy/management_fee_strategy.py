@@ -12,7 +12,6 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
     ManagementFeeStrategy for applying a management fee to an account.
 
     """
-    TEN_YEARS_AGO = date.today() - timedelta(days = 10 * 365.25)
 
     def __init__(self, date_created: date, management_fee: float):
         """
@@ -25,6 +24,8 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
                 managing an investment account.
         """
         
+        self.TEN_YEARS_AGO = date.today() - timedelta(days = 10 * 365.25)
+
         self.__date_created = date_created
 
         self.__management_fee = management_fee
@@ -40,7 +41,9 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
         Returns:
             float: the calculated service charges
         """
-        if self.__date_created <= self.TEN_YEARS_AGO:
+        
+
+        if account._date_created <= self.TEN_YEARS_AGO:
             service_charge = self.BASE_SERVICE_CHARGE
         else:
             service_charge = self.BASE_SERVICE_CHARGE + self.__management_fee

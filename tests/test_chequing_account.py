@@ -11,17 +11,22 @@ __version__ = "1.0.0"
 import unittest
 from bank_account.chequing_account import ChequingAccount
 from datetime import date
+from patterns.strategy.overdraft_strategy import OverdraftStrategy
 
 
 class TestChequingAccount(unittest.TestCase):
 
     def setUp(self):
+        self.strategy = OverdraftStrategy(-100.00, 0.05)
         self.chequing_account = ChequingAccount(1001, 123456, -100.0, 
-                                           date(2024, 5, 1), -100.0, 0.05)
+                                           date(2024, 5, 1), -100.0, 0.05, 
+                                           self.strategy)
 
     def test_init_valid_chequing_account_arguments_set(self):
+        strategy = OverdraftStrategy(-70.00, 0.10)
         chequing_account = ChequingAccount(1001, 123456, 200.0, 
-                                           date(2024, 5, 1), -70.0, 0.10)
+                                           date(2024, 5, 1), -70.0, 0.10, 
+                                           strategy)
         
         # Verify super class private attributes
         self.assertEqual(1001, 
@@ -42,41 +47,56 @@ class TestChequingAccount(unittest.TestCase):
         self.assertEqual(0.10, 
                         chequing_account._ChequingAccount__overdraft_rate)
     
+        self.assertEqual(strategy, chequing_account._ChequingAccount__strategy)
+
     def test_init_overdraft_limit_invaid_type_chequing_account_set_limit(self):
+        strategy = OverdraftStrategy("seventy", 0.10)
         chequing_account = ChequingAccount(1001, 123456, 200.0, 
-                                           date(2024, 5, 1), "seventy", 0.10)
+                                           date(2024, 5, 1), "seventy", 0.10,
+                                           strategy)
         expected = -100.0
         self.assertEqual(expected, 
                         chequing_account._ChequingAccount__overdraft_limit)
     
     def test_init_overdraft_rate_invalid_type_chequing_account_set_rate(self):
+        strategy = OverdraftStrategy(-70.00, "ten")
         chequing_account = ChequingAccount(1001, 123456, 200.0, 
-                                           date(2024, 5, 1), -70.0, "ten")
+                                           date(2024, 5, 1), -70.0, "ten",
+                                           strategy)
         expected = 0.05
         self.assertEqual(expected,
                         chequing_account._ChequingAccount__overdraft_rate)
         
     def test_init_date_created_invalid_type_set_todays_date(self):
+        strategy = OverdraftStrategy(-100.0, 0.05)
         chequing_account = ChequingAccount(1001, 123456, 200.0, 
-                                           "May, 5, 2024", -70.0, 0.10)
+                                           "May, 5, 2024", -70.0, 0.10,
+                                           strategy)
         expected = date.today()
         self.assertEqual(expected, chequing_account._date_created)
 
     def test_get_services_charges_chequing_account_balance_greater_than_overdraft_limit(self):
+        strategy = OverdraftStrategy(-100.00, 0.05)
         chequing_account = ChequingAccount(1001, 123456, -200.0, 
-                                           date(2024, 5, 1), -100.0, 0.05)
+                                           date(2024, 5, 1), -100.0, 0.05,
+                                           strategy)
+        
         expected = 5.50
         self.assertEqual(expected, chequing_account.get_service_charges())
 
     def test_get_service_charges_chequing_account_balance_less_than_overdraft_limit(self):
+        strategy = OverdraftStrategy(-100.00, 0.05)
         chequing_account = ChequingAccount(1001, 123456, -99.0, 
-                                           date(2024, 5, 1), -100.0, 0.05)
+                                           date(2024, 5, 1), -100.0, 0.05,
+                                           strategy)
         expected = 0.50
         self.assertEqual(expected, chequing_account.get_service_charges())
 
     def test_get_service_charges_chequing_account_balance_equal_overdraft_limit(self):
+        strategy = OverdraftStrategy(-100.00, 0.05)
         chequing_account = ChequingAccount(1001, 123456, -100.0, 
-                                           date(2024, 5, 1), -100.0, 0.05)
+                                           date(2024, 5, 1), -100.0, 0.05,
+                                           strategy)
         expected = 0.50
         self.assertEqual(expected, chequing_account.get_service_charges())
 

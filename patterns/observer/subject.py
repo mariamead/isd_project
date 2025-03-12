@@ -12,7 +12,7 @@ class Subject(ABC):
     any state changes.
     """
 
-    def __init(self):
+    def __init__(self):
         """
         Initializes the Subject class.
 

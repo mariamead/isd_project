@@ -82,4 +82,4 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The calculated service charge
         """
-        self.__strategy.calculate_service_charges(self)
+        return self.__strategy.calculate_service_charges(self)

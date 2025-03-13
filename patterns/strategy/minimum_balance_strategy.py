@@ -8,8 +8,8 @@ from bank_account.bank_account import BankAccount
 
 class MinimumBalanceStrategy(ServiceChargeStrategy):
     """
-    Minimum Balance Strategy to implement a service charge to an account below a 
-    minimum balance. 
+    Minimum Balance Strategy to implement a service charge to an 
+    account below a minimum balance. 
     """
     SERVICE_CHARGE_PREMIUM = 2.0
 

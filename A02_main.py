@@ -4,7 +4,7 @@ the BankAccount sub classes.
 """
 __author__ = "ACE Faculty"
 __version__ = "1.0.0"
-__credits__ = "Naria Mead"
+__credits__ = "Maria Mead"
 
 # 1.  Import all BankAccount types using the bank_account package
 #     Import date from datetime
@@ -71,7 +71,8 @@ try:
 # 8. Create an instance of an InvestmentAccount with values of your 
 # choice including a date created within the last 10 years.
     try:
-        management_fee_strategy = ManagementFeeStrategy(date(2024, 5, 1), 1.99)
+        management_fee_strategy = ManagementFeeStrategy(date(2024, 5, 1),
+                                                         1.99)
         investment_account_newer = InvestmentAccount(1003, 123456, 100.00, 
                                                date(2024, 5, 1), 1.99, 
                                                management_fee_strategy)
@@ -86,7 +87,8 @@ try:
 # 10. Create an instance of an InvestmentAccount with values of your 
 # choice including a date created prior to 10 years ago.
     try:
-        management_fee_strategy2 = ManagementFeeStrategy(date(2010, 5, 1), 1.99)
+        management_fee_strategy2 = ManagementFeeStrategy(date(2010, 5, 1),
+                                                          1.99)
         investment_account_older =  InvestmentAccount(1004, 123456, 100.00, 
                                                date(2010, 5, 1), 1.99, 
                                                management_fee_strategy2)

@@ -38,3 +38,5 @@ This helps with having minimal methods that would be doing the same thing which 
 
 In this application we created an abstract class called ServiceChargeStrategy to which we will have an abstract method called get_service_charges(). There were 3 subclasses created called OverdraftStrategy, MinimumBalanceStrategy, and ManagmentFeeStrategy. These 3 classes are created to make sure the get_service_charges() method behaves differently depending on which class we will target. This way it create a sort of a blue print of instructions on how we want the method to behave.
 Instead of embedding get_service_charges() logic directly into these classes, we refactor them to call a selected strategy. This way the logic of the method is contained within the strategy pattern and not the account classes themselves. With the desired strtegy initialized within the target class making easy to switch behaviours. This gives the program more scalability to add even more accounts and continue to use these patterns without having to make significant changes to the code.
+
+## Observer Pattern

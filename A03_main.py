@@ -88,6 +88,7 @@ transactions = [
     chequing_account.withdraw(200.00),
     chequing_account.withdraw(300.00),
     savings_account.deposit(20000.00),
+    savings_account.withdraw(11000.00),
     savings_account.deposit(50.00),
     savings_account.withdraw(475.00),
     savings_account_2.deposit(11000.00),

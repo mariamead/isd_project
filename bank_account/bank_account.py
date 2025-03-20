@@ -118,7 +118,7 @@ class BankAccount(Subject, ABC):
                        +f"on account {self.account_number}.")
             self.notify(message)
         
-        if amount > self.LARGE_TRANSACTION_THRESHOLD:
+        if abs(amount) > self.LARGE_TRANSACTION_THRESHOLD:
             message = (f"Large transaction ${amount:,.2f}: on account "
                     +f"{self.__account_number}.")
             self.notify(message)

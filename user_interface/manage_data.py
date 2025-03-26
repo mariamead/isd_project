@@ -10,7 +10,7 @@ sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 import csv
 from datetime import datetime
 import logging
-from bank_account.bank_account import BankAccount
+from bank_account import *
 from client.client import Client
 from email_validator import validate_email, EmailNotValidError
 
@@ -66,57 +66,123 @@ def load_data()->tuple[dict,dict]:
         reader = csv.DictReader(csvfile)
         for row in reader:
             try:
-                client_number = row["client_number"]
+                client_number = row['client_number']
 
                 try:
                     client_number = int(client_number)
                 except ValueError:
                     raise ValueError("Client number must be an integer")
                 
-                first_name = row["first_name"].strip()
+                first_name = row['first_name'].strip()
                 if not first_name:
                     raise ValueError("First name cannot be blank.")
                 
-                last_name = row["last_name"].strip()
+                last_name = row['last_name'].strip()
                 if not last_name:
                     raise ValueError("Last name cannot be blank.")
                 
-                email_address = row["email_address"].strip()
+                email_address = row['email_address'].strip()
                 if not email_address:
                     raise ValueError("Email cannot be blank")
                        
-
+                
                 #client Object
-                client = Client(client_number = row["client_number"],
-                                first_name = row["first_name"],
-                                last_name = row["last_name"],
-                                email_address = row["email_address"])
+                client = Client(client_number,
+                                first_name,
+                                last_name,
+                                email_address)
                 
                 client_listing[client_number] = client
+              
                 
             except Exception as e:
-                logging.error(f"Unable to create client: {e}, row data: {row}")
+                logging.error(f"Unable to create client:{e}")
                    
 
     # READ ACCOUNT DATA
     with open(accounts_csv_path, newline='') as csvfile:
         reader = csv.DictReader(csvfile) 
         for row in reader:
-            account_number = row["account_number"]
-
-            #BankAccount Object
-            account = BankAccount(account_number = row["account_number"],
-                                  client_number = row["client_number"],
-                                  balance = row["balance"],
-                                  date_created = row["date_created"],
-                                  account_type = row["account_type"],
-                                  overdraft_limit = row["overdraft_limit"],
-                                  overdraft_rate = row["overdraft_rate"],
-                                  minimum_balance = row["minimum_balance"],
-                                  management_fee = row["managment_fee"])
+            try:
+                try:    
+                    account_number = int(row["account_number"])
+                except:
+                    raise ValueError("Cannot convert string to a int.")
+                try:
+                    client_number = int(row["client_number"])
+                except:
+                    raise ValueError("Cannot convert String to a int.")
+                try:
+                    balance = float(row["balance"])
+                except:
+                    raise ValueError("Cannot convert string to a float.")
                 
-            accounts[account_number] = account
+                try:
+                    date_created = datetime.strptime(row["date_created"], 
+                                                     "%Y-%m-%d").date()
+                except:
+                    raise ValueError("Cannot convert string to a date.")
+                
+                try:
+                    overdraft_limit = float(row["overdraft_limit"])
+                except:
+                    raise ValueError("Cannot convert a string to a float")
+                
+                try:
+                    overdraft_rate = float(row["overdraft_rate"])
+                except:
+                    raise ValueError("Cannot convert a string to a float.")
 
+                try:
+                    minimum_balance = float(row["minimum_balance"])
+                except:
+                    raise ValueError("Cannot convert a string to a float.")
+
+                try:
+                    management_fee = float(row["management_fee"])
+                except:
+                    raise ValueError("Cannot convert string to a float.")
+      
+
+                account_type = row["account_type"]    
+
+                if client_number in client_listing:
+
+                    if account_type == "ChequingAccount":
+                        account = ChequingAccount(account_number, 
+                                                    client_number, 
+                                                    balance, 
+                                                    date_created, 
+                                                    overdraft_limit, 
+                                                    overdraft_rate)
+                        
+                    elif account_type == "InvestmentAccount":
+                        account = InvestmentAccount(account_number,
+                                                        client_number,
+                                                        balance,
+                                                        date_created,
+                                                        management_fee)
+                        
+                    elif account_type == "SavingsAccount":
+                        account = SavingsAccount(account_number,
+                                                    client_number,
+                                                    balance,
+                                                    date_created,
+                                                    minimum_balance)
+                        
+                    else:
+                        logging.error("Not a valid account type.")
+                        continue
+                    
+                    accounts[account_number] = account
+                
+                else:
+                    logging.error(f"Bank Account: {account_number}" 
+                                  +f"contains invalid Client Number:" 
+                                  +f"{client_number}")
+
+            except Exception as e:
+                logging.error(f"Unable to create bank account: {e}.")
 
     # RETURN STATEMENT
     return client_listing, accounts
@@ -127,7 +193,8 @@ def update_data(updated_account: BankAccount) -> None:
     A function to update the accounts.csv file with balance 
     data provided in the BankAccount argument.
     Args:
-        updated_account (BankAccount): A bank account containing an updated balance.
+        updated_account (BankAccount): A bank account 
+        containing an updated balance.
     """
     updated_rows = []
 

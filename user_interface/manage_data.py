@@ -65,9 +65,13 @@ def load_data()->tuple[dict,dict]:
     with open(clients_csv_path, newline='') as csvfile:
         reader = csv.DictReader(csvfile)
         for row in reader:
-            
             try:
                 client_number = row["client_number"]
+
+                try:
+                    client_number = int(client_number)
+                except ValueError:
+                    raise ValueError("Client number must be an integer")
                 
                 first_name = row["first_name"].strip()
                 if not first_name:
@@ -77,18 +81,10 @@ def load_data()->tuple[dict,dict]:
                 if not last_name:
                     raise ValueError("Last name cannot be blank.")
                 
-                try:
-                    validate_email(email_address, check_deliverability=False)
-                    email_address = row["email_address"]
-                except EmailNotValidError:
-                    
-
-                try:
-                    client_number = int(client_number)
-                except ValueError:
-                    raise ValueError("Client number must be an integer")
-                    
-                
+                email_address = row["email_address"].strip()
+                if not email_address:
+                    raise ValueError("Email cannot be blank")
+                       
 
                 #client Object
                 client = Client(client_number = row["client_number"],
@@ -97,7 +93,7 @@ def load_data()->tuple[dict,dict]:
                                 email_address = row["email_address"])
                 
                 client_listing[client_number] = client
-            
+                
             except Exception as e:
                 logging.error(f"Unable to create client: {e}, row data: {row}")
                    

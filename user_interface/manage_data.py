@@ -1,6 +1,6 @@
 __author__ = "ACE Faculty"
 __version__ = "1.0.0"
-__credits__ = ""
+__credits__ = "Maria Mead"
 
 import os
 import sys
@@ -10,6 +10,9 @@ sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 import csv
 from datetime import datetime
 import logging
+from bank_account.bank_account import BankAccount
+from client.client import Client
+from email_validator import validate_email, EmailNotValidError
 
 # *******************************************************************************
 # GIVEN LOGGING AND FILE ACCESS CODE
@@ -61,14 +64,66 @@ def load_data()->tuple[dict,dict]:
     # READ CLIENT DATA 
     with open(clients_csv_path, newline='') as csvfile:
         reader = csv.DictReader(csvfile)
-        
+        for row in reader:
+            
+            try:
+                client_number = row["client_number"]
+                
+                first_name = row["first_name"].strip()
+                if not first_name:
+                    raise ValueError("First name cannot be blank.")
+                
+                last_name = row["last_name"].strip()
+                if not last_name:
+                    raise ValueError("Last name cannot be blank.")
+                
+                try:
+                    validate_email(email_address, check_deliverability=False)
+                    email_address = row["email_address"]
+                except EmailNotValidError:
+                    
+
+                try:
+                    client_number = int(client_number)
+                except ValueError:
+                    raise ValueError("Client number must be an integer")
+                    
+                
+
+                #client Object
+                client = Client(client_number = row["client_number"],
+                                first_name = row["first_name"],
+                                last_name = row["last_name"],
+                                email_address = row["email_address"])
+                
+                client_listing[client_number] = client
+            
+            except Exception as e:
+                logging.error(f"Unable to create client: {e}, row data: {row}")
+                   
 
     # READ ACCOUNT DATA
     with open(accounts_csv_path, newline='') as csvfile:
-        reader = csv.DictReader(csvfile)  
+        reader = csv.DictReader(csvfile) 
+        for row in reader:
+            account_number = row["account_number"]
+
+            #BankAccount Object
+            account = BankAccount(account_number = row["account_number"],
+                                  client_number = row["client_number"],
+                                  balance = row["balance"],
+                                  date_created = row["date_created"],
+                                  account_type = row["account_type"],
+                                  overdraft_limit = row["overdraft_limit"],
+                                  overdraft_rate = row["overdraft_rate"],
+                                  minimum_balance = row["minimum_balance"],
+                                  management_fee = row["managment_fee"])
+                
+            accounts[account_number] = account
+
 
     # RETURN STATEMENT
-    
+    return client_listing, accounts
 
 
 def update_data(updated_account: BankAccount) -> None:

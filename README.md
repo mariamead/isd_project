@@ -14,6 +14,9 @@ Assignment # 2: Abstraction, Inheritance and Polymorphism. This assignment will 
 Assignment # 3: Design Patterns. This assignment will build upon classes and focus on design patterns that help with scalability and maintainability of the 
                 current service charge calculation functionality. The observer pattern will notify a client whenever a large transaction takes place or when a balance drops below a minimum value. The strategy pattern will add functionality and scalability to the service charge function.
 
+Assignment # 4: In this assignment we will be using PySide6 that will focus on event handling to ensure our application can interact dynamically with users. 
+                There  will be inheritance an will be data handling by reading files and organizing data into dictionaries. This will help with understanding even driven programming as well as practice data managment.
+
 ## Encapsulation
 
 For the class BankAccount encapsulation is done through having private attributes within the class. These attributes are initialized using self.__attribute making them inaccessible outside the class. This is done through name mangling, with the double underscore sets the attributes to private. Eaxample _BankAccount__account_number. 

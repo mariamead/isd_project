@@ -106,16 +106,9 @@ def load_data()->tuple[dict,dict]:
             try:
                 try:    
                     account_number = int(row["account_number"])
-                except:
-                    raise ValueError("Cannot convert string to a int.")
-                try:
                     client_number = int(row["client_number"])
                 except:
-                    raise ValueError("Cannot convert String to a int.")
-                try:
-                    balance = float(row["balance"])
-                except:
-                    raise ValueError("Cannot convert string to a float.")
+                    raise ValueError("Cannot convert string to a int.")
                 
                 try:
                     date_created = datetime.strptime(row["date_created"], 
@@ -124,24 +117,13 @@ def load_data()->tuple[dict,dict]:
                     raise ValueError("Cannot convert string to a date.")
                 
                 try:
+                    balance = float(row["balance"])
                     overdraft_limit = float(row["overdraft_limit"])
-                except:
-                    raise ValueError("Cannot convert a string to a float")
-                
-                try:
                     overdraft_rate = float(row["overdraft_rate"])
-                except:
-                    raise ValueError("Cannot convert a string to a float.")
-
-                try:
                     minimum_balance = float(row["minimum_balance"])
-                except:
-                    raise ValueError("Cannot convert a string to a float.")
-
-                try:
                     management_fee = float(row["management_fee"])
                 except:
-                    raise ValueError("Cannot convert string to a float.")
+                    raise ValueError("Cannot convert a string to a float.")
       
 
                 account_type = row["account_type"]    

@@ -84,7 +84,7 @@ def load_data()->tuple[dict,dict]:
               
                 
             except Exception as e:
-                logging.error(f"Unable to create client:{e}")
+                logging.error(f"Unable to create client: {e}")
                    
 
     # READ ACCOUNT DATA
@@ -141,8 +141,8 @@ def load_data()->tuple[dict,dict]:
                         accounts[account_number] = account
                 
                     else:
-                        logging.error(f"Bank Account: {account_number}" 
-                                    +f"contains invalid Client Number:" 
+                        logging.error(f"Bank Account: {account_number} " 
+                                    +f"contains invalid Client Number: " 
                                     +f"{client_number}")
 
             except Exception as e:

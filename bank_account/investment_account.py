@@ -20,8 +20,7 @@ class InvestmentAccount(BankAccount):
                  client_number: int, 
                  balance: float,
                  date_created: date,
-                 management_fee: float,
-                 strategy: ManagementFeeStrategy):
+                 management_fee: float):
         """
         Initialize the class attributes with argument values.
 
@@ -56,7 +55,7 @@ class InvestmentAccount(BankAccount):
         except:
             self.__management_fee = 2.55
 
-        self.__strategy = strategy
+        self.__strategy = ManagementFeeStrategy(date_created, management_fee)
 
     def __str__(self) -> str:
         """

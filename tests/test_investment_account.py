@@ -11,14 +11,13 @@ __version__ = "1.0.0"
 import unittest
 from bank_account.investment_account import InvestmentAccount
 from datetime import date, timedelta 
-from patterns.strategy.management_fee_strategy import ManagementFeeStrategy
 
 class TestInvestmentAccount(unittest.TestCase):
     
     def setUp(self):
-        self.strategy = ManagementFeeStrategy(date(2010, 5, 1), 1.99)
+        
         self.investment_account = InvestmentAccount(1001, 123456, 100.00, 
-                                               date(2010, 5, 1), 1.99, self.strategy)
+                                               date(2010, 5, 1), 1.99)
         
         self.exact_ten_years = date.today() - timedelta(days= 10 * 365.25)
         self.within_ten_years = date.today() - timedelta(days= 5 * 365.25)
@@ -43,13 +42,11 @@ class TestInvestmentAccount(unittest.TestCase):
         self.assertEqual(1.99, 
                          self.investment_account._InvestmentAccount__management_fee)
         
-        self.assertEqual(self.strategy, 
-                         self.investment_account._InvestmentAccount__strategy)
-
+       
     def test_init_invalid_type_management_fee_set_to_given_amount(self):
         investment_account = InvestmentAccount(1001, 123456, 100.00, 
-                                               date(2010, 5, 1), "two", 
-                                               self.strategy)
+                                               date(2010, 5, 1), "two")
+                                               
         
         self.assertEqual(2.55, 
                          investment_account._InvestmentAccount__management_fee)
@@ -59,18 +56,18 @@ class TestInvestmentAccount(unittest.TestCase):
         self.assertEqual(0.50, self.investment_account.get_service_charges())
 
     def test_get_service_charges_investment_account_exactly_ten_years(self):
-        strategy = ManagementFeeStrategy(self.exact_ten_years, 1.99)
+        
         investment_account = InvestmentAccount(1001, 123456, 100.00, 
-                                               self.exact_ten_years, 1.99, 
-                                               strategy)
+                                               self.exact_ten_years, 1.99)
+                                               
         
         self.assertEqual(0.50, investment_account.get_service_charges())
 
     def test_get_service_charges_investment_account_within_ten_years_old_account(self):
-        strategy = ManagementFeeStrategy(self.within_ten_years, 1.99)
+        
         investment_account = InvestmentAccount(1001, 123456, 100.00, 
-                                               self.within_ten_years, 1.99, 
-                                               strategy)
+                                               self.within_ten_years, 1.99)
+                                               
         
         self.assertEqual(2.49, investment_account.get_service_charges())
     
@@ -81,9 +78,9 @@ class TestInvestmentAccount(unittest.TestCase):
         self.assertEqual(expected_string, str(self.investment_account))
 
     def test_str_method_investment_account_displays_management_fee_account_less_than_ten_years(self):
-        strategy = ManagementFeeStrategy(self.within_ten_years, 1.99)
+        
         investment_account = InvestmentAccount(1001, 123456, 100.00, 
-                                               date(2024, 5, 1), 1.99, strategy)
+                                               date(2024, 5, 1), 1.99)
         expected_string = ("Account Number: 1001 Balance: $100.00\n"
                         + "Date Created: 2024-05-01"
                         + " Management Fee: $1.99 Account Type: Investment")

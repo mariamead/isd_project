@@ -31,8 +31,8 @@ except Exception as e:
 try:
     strategy_overdraft = OverdraftStrategy(-100.00, 0.05)
     chequing_account = ChequingAccount(1001, 123456, 500.00, 
-                                       date(2010, 5, 1), -100.00, 0.05, 
-                                       strategy_overdraft)
+                                       date(2010, 5, 1), -100.00, 0.05)
+                                       
 
 except Exception as e:
     print(e)
@@ -40,9 +40,8 @@ except Exception as e:
 try:
     minimum_balance_strategy = MinimumBalanceStrategy(100.00)
     savings_account = SavingsAccount(1002, 123456, 250.00, 
-                                     date(2010, 5, 1), 100.00, 
-                                     minimum_balance_strategy)
-
+                                     date(2010, 5, 1), 100.00)
+                                     
 except Exception as e:
     print(e)
 
@@ -66,8 +65,7 @@ try:
     client_2 = Client(987654, "John", "Smith", "johnsmith@pixell-river.com")
     minimum_balance_strategy = MinimumBalanceStrategy(100.00)
     savings_account_2 = SavingsAccount(1100, 987654, 50.00, 
-                                      date(2024, 5 ,1), 100.00, 
-                                      minimum_balance_strategy)
+                                      date(2024, 5 ,1), 100.00)
 except Exception as e:
     print(e)
 

@@ -66,26 +66,14 @@ def load_data()->tuple[dict,dict]:
         reader = csv.DictReader(csvfile)
         for row in reader:
             try:
-                client_number = row['client_number']
-
-                try:
-                    client_number = int(client_number)
-                except ValueError:
-                    raise ValueError("Client number must be an integer")
+            
+                client_number = int(row['client_number'])
+                first_name = row['first_name']
+                last_name = row['last_name']
+                email_address = row['email_address']
                 
-                first_name = row['first_name'].strip()
-                if not first_name:
-                    raise ValueError("First name cannot be blank.")
-                
-                last_name = row['last_name'].strip()
-                if not last_name:
-                    raise ValueError("Last name cannot be blank.")
-                
-                email_address = row['email_address'].strip()
-                if not email_address:
-                    raise ValueError("Email cannot be blank")
                        
-                
+            
                 #client Object
                 client = Client(client_number,
                                 first_name,
@@ -104,64 +92,58 @@ def load_data()->tuple[dict,dict]:
         reader = csv.DictReader(csvfile) 
         for row in reader:
             try:
-                try:    
+                    
                     account_number = int(row["account_number"])
                     client_number = int(row["client_number"])
-                except:
-                    raise ValueError("Cannot convert string to a int.")
-                
-                try:
                     date_created = datetime.strptime(row["date_created"], 
                                                      "%Y-%m-%d").date()
-                except:
-                    raise ValueError("Cannot convert string to a date.")
-                
-                try:
                     balance = float(row["balance"])
-                    overdraft_limit = float(row["overdraft_limit"])
-                    overdraft_rate = float(row["overdraft_rate"])
-                    minimum_balance = float(row["minimum_balance"])
-                    management_fee = float(row["management_fee"])
-                except:
-                    raise ValueError("Cannot convert a string to a float.")
-      
+                   
+                
+                    account_type = row["account_type"]    
 
-                account_type = row["account_type"]    
+                    if client_number in client_listing:
 
-                if client_number in client_listing:
+                        if account_type == "ChequingAccount":
 
-                    if account_type == "ChequingAccount":
-                        account = ChequingAccount(account_number, 
-                                                    client_number, 
-                                                    balance, 
-                                                    date_created, 
-                                                    overdraft_limit, 
-                                                    overdraft_rate)
-                        
-                    elif account_type == "InvestmentAccount":
-                        account = InvestmentAccount(account_number,
+                            overdraft_limit = float(row["overdraft_limit"])
+                            overdraft_rate = float(row["overdraft_rate"])
+                            account = ChequingAccount(account_number, 
+                                                        client_number, 
+                                                        balance, 
+                                                        date_created, 
+                                                        overdraft_limit, 
+                                                        overdraft_rate)
+                            
+                        elif account_type == "InvestmentAccount":
+                                
+                            management_fee = float(row["management_fee"])
+                    
+                            account = InvestmentAccount(account_number,
+                                                            client_number,
+                                                            balance,
+                                                            date_created,
+                                                            management_fee)
+                            
+                        elif account_type == "SavingsAccount":
+
+                            minimum_balance = float(row["minimum_balance"])
+                            account = SavingsAccount(account_number,
                                                         client_number,
                                                         balance,
                                                         date_created,
-                                                        management_fee)
+                                                        minimum_balance)
+                            
+                        else:
+                            logging.error("Not a valid account type.")
+                            continue
                         
-                    elif account_type == "SavingsAccount":
-                        account = SavingsAccount(account_number,
-                                                    client_number,
-                                                    balance,
-                                                    date_created,
-                                                    minimum_balance)
-                        
-                    else:
-                        logging.error("Not a valid account type.")
-                        continue
-                    
-                    accounts[account_number] = account
+                        accounts[account_number] = account
                 
-                else:
-                    logging.error(f"Bank Account: {account_number}" 
-                                  +f"contains invalid Client Number:" 
-                                  +f"{client_number}")
+                    else:
+                        logging.error(f"Bank Account: {account_number}" 
+                                    +f"contains invalid Client Number:" 
+                                    +f"{client_number}")
 
             except Exception as e:
                 logging.error(f"Unable to create bank account: {e}.")

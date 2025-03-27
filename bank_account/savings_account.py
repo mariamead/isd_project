@@ -19,8 +19,7 @@ class SavingsAccount(BankAccount):
                  client_number: int, 
                  balance: float,
                  date_created: date,
-                 minimum_balance: float,
-                 strategy: MinimumBalanceStrategy):
+                 minimum_balance: float):
         """
         Initialize the class attributes with argument values.
 
@@ -55,7 +54,7 @@ class SavingsAccount(BankAccount):
         except:
             self.__minimum_balance = 50
 
-        self.__strategy = strategy
+        self.__strategy = MinimumBalanceStrategy(minimum_balance)
 
     def __str__(self) -> str:
         """

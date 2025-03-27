@@ -20,8 +20,7 @@ class ChequingAccount(BankAccount):
                  balance: float,
                  date_created: date,
                  overdraft_limit: float,
-                 overdraft_rate: float,
-                 strategy: OverdraftStrategy):
+                 overdraft_rate: float):
         """
         Initializes the class attributes with the argument values.
 
@@ -59,7 +58,7 @@ class ChequingAccount(BankAccount):
         except:
             self.__overdraft_rate = 0.05
             
-        self.__strategy = strategy
+        self.__strategy = OverdraftStrategy(overdraft_limit, overdraft_rate)
 
     def __str__(self) -> str:
         """

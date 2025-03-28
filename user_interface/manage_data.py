@@ -104,6 +104,7 @@ def load_data()->tuple[dict,dict]:
 
                     if client_number in client_listing:
 
+                        
                         if account_type == "ChequingAccount":
 
                             overdraft_limit = float(row["overdraft_limit"])
@@ -135,8 +136,8 @@ def load_data()->tuple[dict,dict]:
                                                         minimum_balance)
                             
                         else:
-                            logging.error("Not a valid account type.")
-                            continue
+                            raise ValueError("Not a valid account type.")
+                            
                         
                         accounts[account_number] = account
                 

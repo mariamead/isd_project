@@ -38,21 +38,94 @@ class ClientLookupWindow(LookupWindow):
         """
 
         client_number_text = self.client_number_edit.text()
-        client = self.client_listing.get(client_number)
 
         try:
             client_number = int(client_number_text)
         except ValueError:
-            QMessageBox.warning(self, "The client number must be a numeric value.")
-        self.reset_display()
+            QMessageBox.information(self, "Invalid Input", "The client number must be a numeric value.")
+            self.reset_display()
+            return
+
+        client = self.client_listing.get(client_number)
 
         if client_number not in self.client_listing:
-            QMessageBox.warning(self, f"Client number: {client_number} not found.")
+            QMessageBox.information(self, "Client Not Found", f"Client number: {client_number} not found.")
+            self.reset_display()
+            return
+        
+        full_name = f"{client.first_name} {client.last_name}"
+        self.client_info_label.setText(f"Client Name: {full_name}")
+        
+        row = 0
 
-        self.reset_display
+        for account in self.accounts.values():
+            if account.client_number == client_number:
 
-        if client in self.client_listing:
-            full_name = f"{client.first_name} {client.last_name}"
-            self.client_info_label.setText(full_name)
-       
+                row_position = self.account_table.rowCount()
+                self.account_table.insertRow(row_position)
+
+                # Create table items
+                account_number_item = QTableWidgetItem(str(account.account_number))
+                balance_item = QTableWidgetItem(f"${account.balance:,.2f}")
+                date_created_item = QTableWidgetItem(str(account._date_created))
+                account_type_item = QTableWidgetItem(account.__class__.__name__)
+                
+                #alignment
+                account_number_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                balance_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                date_created_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                account_type_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+
+                # Add the items to the new columns
+                self.account_table.setItem(row, 0, account_number_item)
+                self.account_table.setItem(row, 1, balance_item)
+                self.account_table.setItem(row, 2, date_created_item)
+                self.account_table.setItem(row, 3, account_type_item)
+                
+                row += 1
+
+            # Ensure data in the table is truncated
+            self.account_table.resizeColumnsToContents()    
+
+
+    @Slot()
+    def __on_text_changed(self) -> None:
+        """
+        This method wil clear all bank account records from 
+        account_table.
+        """
+        self.account_table.setRowCount(0)  
+
+
+    @Slot(int, int)
+    def __on_select_account(self, row: int, column: int) -> None:
+        """
+        This method will identify the account selected and transfer 
+        control to the Account details window based on the selected
+        account.
+        """
+        account_number = self.account_table.item(row, 0).text()
+        print(f"Retrieved account_number from table: '{account_number}'")
+
+        if not account_number:
+            QMessageBox.information(self, "Invalid Selection", 
+                                    "Please select a valid record.")
+            return
+            
+        if account_number in self.accounts:
+            account = self.accounts[account_number]
+           
+            account_details_window = AccountDetailsWindow(account)
+            account_details_window.exec_()
+
+        else:
+            QMessageBox.information(self, 
+                                    "No Bank Account", \
+                                    "Bank Account selected "\
+                                        "does not exist.")
+        
+
+
+
+
 

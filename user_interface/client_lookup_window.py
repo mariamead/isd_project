@@ -103,19 +103,26 @@ class ClientLookupWindow(LookupWindow):
         This method will identify the account selected and transfer 
         control to the Account details window based on the selected
         account.
-        """
-        account_number = self.account_table.item(row, 0).text()
-        print(f"Retrieved account_number from table: '{account_number}'")
 
+        Args:
+            row (int): the row that has been clicked on.
+            column (int): the column that has been clicked on.
+
+        """
+        column = 0
+        account_number = int(self.account_table.item(row, column).text().strip())
+        
         if not account_number:
+            print("Account number blank")
             QMessageBox.information(self, "Invalid Selection", 
                                     "Please select a valid record.")
             return
-            
-        if account_number in self.accounts:
+        
+        elif account_number in self.accounts:
             account = self.accounts[account_number]
-           
+            print(f"Account found: {account_number}")
             account_details_window = AccountDetailsWindow(account)
+           
             account_details_window.exec_()
 
         else:
@@ -124,8 +131,10 @@ class ClientLookupWindow(LookupWindow):
                                     "Bank Account selected "\
                                         "does not exist.")
         
-
-
+        
+        
+           
+        
 
 
 

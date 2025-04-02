@@ -4,7 +4,7 @@ __credits__ = "Maria Mead"
 
 from ui_superclasses.details_window import DetailsWindow
 from PySide6.QtWidgets import QMessageBox
-from PySide6.QtCore import Signal
+from PySide6.QtCore import Signal, Slot  
 from bank_account.bank_account import BankAccount
 import copy
 
@@ -37,13 +37,54 @@ class AccountDetailsWindow(DetailsWindow):
         else:
             self.reject() ## check this to close the window
 
-    
+    @Slot()
     def __on_apply_transaction(self) -> None:
         """
-        """
-        pass
+        This method will act as a slot fo the deposit_button and 
+        withdraw_button clicked signals. __on_apply_transaction() 
+        method will attempt to perform a transaction of a deposit 
+        or withdraw using the amount entered into the corresponding 
+        BankAccount object.
 
+        """
+        try:
+            amount = float(self.transaction_amount_edit.text())
+
+        except ValueError:
+             self.transaction_amount_edit.setFocus()
+             QMessageBox.information(self, "Invalid Data", "Amount must be numeric.")
+
+        try:
+            sender = self.sender()
+            if sender == self.deposit_button:
+                transaction = "Deposit"
+                self.__account.deposit(amount)
+
+            elif sender == self.withdraw_button:
+                transaction = "Withdraw"
+                self.__account.withdraw(amount)
+            
+            # Update the balance label widget
+            self.balance_label.setText(f"{self.__account.balance:,.2f}")
+            # Setting the text to an empty string
+            self.transaction_amount_edit.clear()
+            # Set focus to the transaction amount
+            self.transaction_amount_edit.setFocus()
+        
+        except Exception as e:
+            QMessageBox.information(self, f"{transaction} Failed", 
+                                    f"The {transaction} could" \
+                                    " not be completed please enter" \
+                                    " a valid amount.")
+            
+            self.transaction_amount_edit.clear()
+            self.transaction_amount_edit.setFocus()
+    
+    @Slot()
     def __on_exit(self) -> None:
         """
+        The __on_exit() method will act as a slot for the exit_button
+        clicked signal. It will close the QDialog returning the user 
+        to the Client lookup.
         """
-        pass
+        self.close()

@@ -10,8 +10,12 @@ import copy
 
 class AccountDetailsWindow(DetailsWindow):
     """
-    A class used to display account details and perform bank account transactions.
+    A class used to display account details and perform bank account
+    transactions.
     """
+
+    updated_balance = Signal(BankAccount)
+
     def __init__(self, account: BankAccount) -> None:
         """
         Initializes a new instance of the ExtendedAccountDetails window.
@@ -52,33 +56,39 @@ class AccountDetailsWindow(DetailsWindow):
 
         except ValueError:
              self.transaction_amount_edit.setFocus()
-             QMessageBox.information(self, "Invalid Data", "Amount must be numeric.")
+             QMessageBox.information(self, "Invalid Data", 
+                                     "Amount must be numeric.")
+             return
 
         try:
-            sender = self.sender()
-            if sender == self.deposit_button:
+            
+            if self.sender() == self.deposit_button:
                 transaction = "Deposit"
                 self.__account.deposit(amount)
 
-            elif sender == self.withdraw_button:
+            elif self.sender() == self.withdraw_button:
                 transaction = "Withdraw"
                 self.__account.withdraw(amount)
             
             # Update the balance label widget
             self.balance_label.setText(f"{self.__account.balance:,.2f}")
+
             # Setting the text to an empty string
             self.transaction_amount_edit.clear()
+
             # Set focus to the transaction amount
             self.transaction_amount_edit.setFocus()
         
         except Exception as e:
             QMessageBox.information(self, f"{transaction} Failed", 
-                                    f"The {transaction} could" \
-                                    " not be completed please enter" \
-                                    " a valid amount.")
+                                    f"The {transaction} could" 
+                                    +" not be completed please try" 
+                                    +" again.")
             
             self.transaction_amount_edit.clear()
             self.transaction_amount_edit.setFocus()
+
+        self.updated_balance.emit(self.__account)
     
     @Slot()
     def __on_exit(self) -> None:

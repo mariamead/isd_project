@@ -23,7 +23,7 @@ class ClientLookupWindow(LookupWindow):
         """
         super().__init__()
         
-        self.client_listing, self.accounts = load_data()
+        self.__client_listing, self.__accounts = load_data()
         
         #establishing connections between signals and slots
         self.lookup_button.clicked.connect(self.__on_lookup_client)
@@ -42,14 +42,16 @@ class ClientLookupWindow(LookupWindow):
         try:
             client_number = int(client_number_text)
         except ValueError:
-            QMessageBox.information(self, "Invalid Input", "The client number must be a numeric value.")
+            QMessageBox.information(self, "Invalid Input", 
+                                "The client number must be a numeric value.")
             self.reset_display()
             return
 
-        client = self.client_listing.get(client_number)
+        client = self.__client_listing.get(client_number)
 
-        if client_number not in self.client_listing:
-            QMessageBox.information(self, "Client Not Found", f"Client number: {client_number} not found.")
+        if client_number not in self.__client_listing:
+            QMessageBox.information(self, "Client Not Found", 
+                                    f"Client number: {client_number} not found.")
             self.reset_display()
             return
         
@@ -58,7 +60,7 @@ class ClientLookupWindow(LookupWindow):
         
         row = 0
 
-        for account in self.accounts.values():
+        for account in self.__accounts.values():
             if account.client_number == client_number:
 
                 row_position = self.account_table.rowCount()
@@ -110,7 +112,8 @@ class ClientLookupWindow(LookupWindow):
 
         """
         column = 0
-        account_number = int(self.account_table.item(row, column).text().strip())
+        account_number = int(self.account_table.item(row,
+                                                    column).text().strip())
         
         if not account_number:
             print("Account number blank")
@@ -118,18 +121,41 @@ class ClientLookupWindow(LookupWindow):
                                     "Please select a valid record.")
             return
         
-        elif account_number in self.accounts:
-            account = self.accounts[account_number]
+        elif account_number in self.__accounts:
+            account = self.__accounts[account_number]
             print(f"Account found: {account_number}")
             account_details_window = AccountDetailsWindow(account)
-           
+
+            account_details_window.updated_balance.connect(self.__update_data)
+            
             account_details_window.exec_()
+        
 
         else:
             QMessageBox.information(self, 
                                     "No Bank Account", \
                                     "Bank Account selected "\
                                         "does not exist.")
+            
+    
+    def __update_data(self, account: BankAccount) -> None:
+        """
+        This method will act as a slot for the balanced_updated 
+        singal
+
+        Args:
+            account (BankAccount): The bnk account to be displayed.
+        """
+
+        for row in range(self.account_table.rowCount()):
+            if self.account_table.item(row, 0).text() == str(account.account_number):
+                self.account_table.item(row, 1).setText(f"{account.balance:,.2f}")
+                
+                # Update the account in the accounts dictionary
+                self.__accounts[account.account_number] = account
+                
+                # Update the account CSV file
+                update_data(account)
         
         
         

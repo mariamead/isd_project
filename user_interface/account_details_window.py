@@ -71,7 +71,7 @@ class AccountDetailsWindow(DetailsWindow):
                 self.__account.withdraw(amount)
             
             # Update the balance label widget
-            self.balance_label.setText(f"{self.__account.balance:,.2f}")
+            self.balance_label.setText(f"${self.__account.balance:,.2f}")
 
             # Setting the text to an empty string
             self.transaction_amount_edit.clear()

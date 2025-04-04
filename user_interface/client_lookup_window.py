@@ -73,10 +73,10 @@ class ClientLookupWindow(LookupWindow):
                 account_type_item = QTableWidgetItem(account.__class__.__name__)
                 
                 #alignment
-                account_number_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                account_number_item.setTextAlignment(Qt.AlignCenter)
                 balance_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
-                date_created_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
-                account_type_item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                date_created_item.setTextAlignment(Qt.AlignCenter)
+                account_type_item.setTextAlignment(Qt.AlignCenter)
 
                 # Add the items to the new columns
                 self.account_table.setItem(row, 0, account_number_item)
@@ -149,7 +149,7 @@ class ClientLookupWindow(LookupWindow):
 
         for row in range(self.account_table.rowCount()):
             if self.account_table.item(row, 0).text() == str(account.account_number):
-                self.account_table.item(row, 1).setText(f"{account.balance:,.2f}")
+                self.account_table.item(row, 1).setText(f"${account.balance:,.2f}")
                 
                 # Update the account in the accounts dictionary
                 self.__accounts[account.account_number] = account

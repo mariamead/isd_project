@@ -29,6 +29,8 @@ class ClientLookupWindow(LookupWindow):
         self.lookup_button.clicked.connect(self.__on_lookup_client)
         self.client_number_edit.textChanged.connect(self.__on_text_changed)
         self.account_table.cellClicked.connect(self.__on_select_account)
+        self.filter_button.clicked.connect(self.__on_filter_clicked)
+        
 
     @Slot()
     def __on_lookup_client(self) -> None:    
@@ -88,6 +90,9 @@ class ClientLookupWindow(LookupWindow):
 
             # Ensure data in the table is truncated
             self.account_table.resizeColumnsToContents()    
+
+            # Filtering widgets
+            self.__toggle_filter(False)
 
 
     @Slot()
@@ -156,6 +161,59 @@ class ClientLookupWindow(LookupWindow):
                 
                 # Update the account CSV file
                 update_data(account)
+    
+    @Slot()
+    def __on_filter_clicked(self) -> None:
+        """
+        This method will act as a slot for the filter_button signal.
+        It filters the account_table rows baed on the selected column.
+        """
+        if self.filter_button.text() == "Apply Filter":
+            selected_column = self.filter_combo_box.currentIndex()
+            filter_text = self.filter_edit.text()
+
+            for row in range(self.account_table.rowCount()):
+                item = self.account_table.item(row, selected_column)
+
+                if filter_text in item.text().strip():
+                    self.account_table.setRowHidden(row, False)
+                else:
+                    self.account_table.setRowHidden(row, True)
+        
+            self.__toggle_filter(True)
+        
+        else:
+            self.__toggle_filter(False)
+        
+
+    def __toggle_filter(self, filter_on: bool) -> None:
+        """
+        Toggles the filter box and resets or applies filter state.
+
+        Args:
+            filter_on (bool): True if filter is applied, 
+                False if filter not applied.
+        """
+        self.filter_button.setEnabled(True)
+
+        if filter_on:
+            self.filter_button.setText("Reset")
+            self.filter_combo_box.setEnabled(False)
+            self.filter_edit.setEnabled(False)
+            self.filter_label.setText("Data is currently filtered")
+        
+        else:
+            self.filter_button.setText("Apply Filter")
+            self.filter_combo_box.setEnabled(True)
+            self.filter_edit.setEnabled(True)
+            self.filter_edit.setText("")
+            self.filter_combo_box.setCurrentIndex(0)
+            
+            for row in range(self.account_table.rowCount()):
+                self.account_table.setRowHidden(row, False)
+            
+            self.filter_label.setText("Data is not currently filtered")
+
         
         
         

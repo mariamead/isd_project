@@ -17,6 +17,9 @@ Assignment # 3: Design Patterns. This assignment will build upon classes and foc
 Assignment # 4: In this assignment we will be using PySide6 that will focus on event handling to ensure our application can interact dynamically with users. 
                 There  will be inheritance an will be data handling by reading files and organizing data into dictionaries. This will help with understanding even driven programming as well as practice data managment.
 
+Assignment # 5: Algorithms, Documentation and Distribution. A well-defined algorithm can improve efficiency and accuracy when searching and going through 
+                data. Preparing documentation is very important to development of applications. The docstrings though out our applications are the part of the python documentation that will be produced into a HTML file. Then our final step is to make our application for end-users ready for deployment so that they can install it on their desired devices. We will produce a installer file to bundle our project into a distributable program.
+
 ## Encapsulation
 
 For the class BankAccount encapsulation is done through having private attributes within the class. These attributes are initialized using self.__attribute making them inaccessible outside the class. This is done through name mangling, with the double underscore sets the attributes to private. Eaxample _BankAccount__account_number. 
@@ -52,3 +55,5 @@ For this part of the application we made an GUI for the user to interact with in
 
 All this was able to be accomplished though event driven programming. By having the PyQT framework within our A04_main.py file we have an event loop that will monitor the changes to system and then adapt to those changes. This is done by using event listeners which in this application we used clicks, text changes and cell clicked. These event listeners are also know and signals and an example that we used in our code was self.lookup_button.clicked.connect(self.__on_lookup_client) with the file 
 client_lookup_window.py. Then we had methods that used the decorator of Slots inorder to connect these to the event listener. These slots are where we have the code that handles the event that has taken place basically its instructions on what to do once the event has occured. This is how we have made this part of the appliction interactive and responsive to the user.
+
+## Algorithms, Documentation and Distribution

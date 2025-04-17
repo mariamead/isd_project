@@ -18,8 +18,8 @@ try:
     try:
         overdraft_strategy = OverdraftStrategy(-100.0, 0.05)
         chequing_account = ChequingAccount(1001, 123456, -200.0, 
-                                           date(2024, 5, 1), -100.0, 0.05, 
-                                           overdraft_strategy)
+                                           date(2024, 5, 1), -100.0, 0.05)
+                                           
         
 # 3. Print the ChequingAccount created in step 2.
 # 3b. Print the service charges amount if calculated based on the 
@@ -44,8 +44,8 @@ try:
     try:
         minimum_balance_strategy = MinimumBalanceStrategy(100.00)
         savings_account =  SavingsAccount(1002, 123456, 200.00, 
-                                              date(2010, 5, 1), 100.00, 
-                                              minimum_balance_strategy)
+                                              date(2010, 5, 1), 100.00)
+                                              
         
         
 # 6. Print the SavingsAccount created in step 5.
@@ -74,8 +74,7 @@ try:
         management_fee_strategy = ManagementFeeStrategy(date(2024, 5, 1),
                                                          1.99)
         investment_account_newer = InvestmentAccount(1003, 123456, 100.00, 
-                                               date(2024, 5, 1), 1.99, 
-                                               management_fee_strategy)
+                                               date(2024, 5, 1), 1.99)
 # 9a. Print the InvestmentAccount created in step 8.
 # 9b. Print the service charges amount if calculated based on the 
 # current state of the InvestmentAccount created in step 8.
@@ -90,8 +89,8 @@ try:
         management_fee_strategy2 = ManagementFeeStrategy(date(2010, 5, 1),
                                                           1.99)
         investment_account_older =  InvestmentAccount(1004, 123456, 100.00, 
-                                               date(2010, 5, 1), 1.99, 
-                                               management_fee_strategy2)
+                                               date(2010, 5, 1), 1.99)
+                                              
     
 # 11a. Print the InvestmentAccount created in step 10.
 # 11b. Print the service charges amount if calculated based on the 

@@ -36,7 +36,7 @@ class ClientLookupWindow(LookupWindow):
     def __on_lookup_client(self) -> None:    
         """
         Will obtain Client objects from client listing dictionary
-          based on the client_number entered in client_number_edit.
+        based on the client_number entered in client_number_edit.
         """
 
         client_number_text = self.client_number_edit.text()
@@ -149,7 +149,7 @@ class ClientLookupWindow(LookupWindow):
         singal
 
         Args:
-            account (BankAccount): The bnk account to be displayed.
+            account (BankAccount): The bank account to be displayed.
         """
 
         for row in range(self.account_table.rowCount()):

@@ -55,6 +55,7 @@ def load_data()->tuple[dict,dict]:
     """
     Populates a client dictionary and an account dictionary with 
     corresponding data from files within the data directory.
+    
     Returns:
         tuple containing client dictionary and account dictionary.
     """
@@ -157,9 +158,10 @@ def update_data(updated_account: BankAccount) -> None:
     """
     A function to update the accounts.csv file with balance 
     data provided in the BankAccount argument.
+
     Args:
         updated_account (BankAccount): A bank account 
-        containing an updated balance.
+            containing an updated balance.
     """
     updated_rows = []
 

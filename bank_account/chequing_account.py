@@ -36,9 +36,6 @@ class ChequingAccount(BankAccount):
                 be overdrawn before overdraft fees are applied.
             overdraft_rate (float): The rate to which overdraft fees
                 will be applied.
-            strategy (OverdraftStrategy): OverdraftStrategy for 
-                applying a penalty to an account if exceeds overdraft 
-                limit.
 
         Raises:
             ValueError: If account number is not an integer, if client

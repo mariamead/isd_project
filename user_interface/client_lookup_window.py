@@ -142,7 +142,7 @@ class ClientLookupWindow(LookupWindow):
                                     "Bank Account selected "\
                                         "does not exist.")
             
-    
+    @Slot(BankAccount)
     def __update_data(self, account: BankAccount) -> None:
         """
         This method will act as a slot for the balanced_updated 
@@ -166,7 +166,8 @@ class ClientLookupWindow(LookupWindow):
     def __on_filter_clicked(self) -> None:
         """
         This method will act as a slot for the filter_button signal.
-        It filters the account_table rows baed on the selected column.
+        It filters the account_table rows based on the selected column
+        of account number, balance, date and account type.
         """
         if self.filter_button.text() == "Apply Filter":
             selected_column = self.filter_combo_box.currentIndex()
@@ -175,7 +176,7 @@ class ClientLookupWindow(LookupWindow):
             for row in range(self.account_table.rowCount()):
                 item = self.account_table.item(row, selected_column)
 
-                if filter_text in item.text().strip():
+                if filter_text in item.text().strip().lower():
                     self.account_table.setRowHidden(row, False)
                 else:
                     self.account_table.setRowHidden(row, True)
@@ -188,7 +189,7 @@ class ClientLookupWindow(LookupWindow):
 
     def __toggle_filter(self, filter_on: bool) -> None:
         """
-        Toggles the filter box and resets or applies filter state.
+        Toggles the filter button and resets or applies filter state.
 
         Args:
             filter_on (bool): True if filter is applied, 

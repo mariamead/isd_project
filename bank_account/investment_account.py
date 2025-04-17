@@ -34,8 +34,7 @@ class InvestmentAccount(BankAccount):
                 was created.
             management_fee (float): flat-rate fee the bank charges for
                 managing an investment account.
-            strategy (ManagementFeeStrategy): ManagementFeeStrategy 
-                for applying a management fee to an account.
+            
         
         Returns:
             None

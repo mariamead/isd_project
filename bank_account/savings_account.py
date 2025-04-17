@@ -33,9 +33,6 @@ class SavingsAccount(BankAccount):
                 was created.
             minimum_balance (float): The minimum value a balance can 
                 be before further service charges are applied.
-            strategy (MinimumBalanceStrategy): Minimum Balance 
-                Strategy to implement a service charge to an account 
-                below a minimum balance.
                 
         Returns:
             None
